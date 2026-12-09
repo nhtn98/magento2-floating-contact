@@ -1,0 +1,28 @@
+<?php
+/**
+ * Magemagic_FloatingContact
+ *
+ * @var \Magemagic\FloatingContact\Block\FloatingContact $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+declare(strict_types=1);
+
+if (!$block->isEnabled()) {
+    return;
+}
+?>
+<div class="magemagic-fc <?= $escaper->escapeHtmlAttr($block->getPositionClass()) ?>"
+     role="complementary"
+     aria-label="<?= $escaper->escapeHtmlAttr(__('Contact us')) ?>">
+    <?php foreach ($block->getChannels() as $channel): ?>
+        <a class="magemagic-fc__item magemagic-fc__item--<?= $escaper->escapeHtmlAttr($channel['code']) ?>"
+           href="<?= $escaper->escapeHtmlAttr($channel['url']) ?>"
+           target="<?= $escaper->escapeHtmlAttr($channel['target']) ?>"
+           <?php if ($channel['target'] === '_blank'): ?>rel="noopener noreferrer"<?php endif; ?>
+           aria-label="<?= $escaper->escapeHtmlAttr($channel['label']) ?>"
+           title="<?= $escaper->escapeHtmlAttr($channel['label']) ?>">
+            <span class="magemagic-fc__icon"><?= /* @noEscape */ $channel['svg'] ?></span>
+            <span class="magemagic-fc__label"><?= $escaper->escapeHtml($channel['label']) ?></span>
+        </a>
+    <?php endforeach; ?>
+</div>

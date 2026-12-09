@@ -1,0 +1,133 @@
+/**
+ * Magemagic_FloatingContact
+ */
+
+.magemagic-fc {
+    position: fixed;
+    bottom: 20px;
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.magemagic-fc--right {
+    right: 20px;
+    align-items: flex-end;
+}
+
+.magemagic-fc--left {
+    left: 20px;
+    align-items: flex-start;
+}
+
+.magemagic-fc__item {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 26px;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: magemagic-fc-in 0.3s ease both;
+}
+
+.magemagic-fc__item:hover,
+.magemagic-fc__item:focus {
+    transform: scale(1.06);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    color: #fff;
+    outline: none;
+}
+
+.magemagic-fc__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+}
+
+.magemagic-fc__icon svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.magemagic-fc__label {
+    max-width: 0;
+    padding: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    transition: max-width 0.25s ease, opacity 0.2s ease, padding 0.25s ease;
+}
+
+.magemagic-fc--right .magemagic-fc__label {
+    order: -1;
+}
+
+.magemagic-fc__item:hover .magemagic-fc__label,
+.magemagic-fc__item:focus .magemagic-fc__label {
+    max-width: 220px;
+    opacity: 1;
+}
+
+.magemagic-fc--right .magemagic-fc__item:hover .magemagic-fc__label,
+.magemagic-fc--right .magemagic-fc__item:focus .magemagic-fc__label {
+    padding-left: 18px;
+}
+
+.magemagic-fc--left .magemagic-fc__item:hover .magemagic-fc__label,
+.magemagic-fc--left .magemagic-fc__item:focus .magemagic-fc__label {
+    padding-right: 18px;
+}
+
+/* Brand colors */
+.magemagic-fc__item--whatsapp  { background: #25d366; }
+.magemagic-fc__item--zalo      { background: #0068ff; }
+.magemagic-fc__item--messenger { background: #0084ff; }
+.magemagic-fc__item--telegram  { background: #229ed9; }
+.magemagic-fc__item--viber     { background: #7360f2; }
+.magemagic-fc__item--line      { background: #06c755; }
+.magemagic-fc__item--skype     { background: #00aff0; }
+.magemagic-fc__item--instagram { background: #e4405f; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.magemagic-fc__item--phone     { background: #0ea5e9; }
+.magemagic-fc__item--sms       { background: #16a34a; }
+.magemagic-fc__item--email     { background: #ea4335; }
+
+@keyframes magemagic-fc-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+    .magemagic-fc {
+        bottom: 14px;
+    }
+
+    .magemagic-fc--right {
+        right: 14px;
+    }
+
+    .magemagic-fc--left {
+        left: 14px;
+    }
+
+    .magemagic-fc__item {
+        height: 48px;
+        min-width: 48px;
+    }
+
+    .magemagic-fc__icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+    }
+}
