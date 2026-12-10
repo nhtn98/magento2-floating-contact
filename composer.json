@@ -2,7 +2,7 @@
     "name": "magemagic/module-floating-contact",
     "description": "A lightweight Magento 2 floating contact button (WhatsApp, Zalo, Messenger, phone, email) configurable from the admin.",
     "type": "magento2-module",
-    "license": "proprietary",
+    "license": "MIT",
     "keywords": [
         "magento2",
         "floating-button",
